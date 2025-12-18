@@ -1,0 +1,11 @@
+{% extends '__main.jinja' %}
+
+{% block content %}
+    {% if session['user_role'] == 'courier' %}
+    {% include 'orders/courier.jinja' %}
+    {% endif %}
+    {% if session['user_role'] == 'user' or session['user_role'] == 'admin' %}
+    {% include 'orders/current.jinja' %}
+    {% include 'orders/history.jinja' %}
+    {% endif %}
+{% endblock %}

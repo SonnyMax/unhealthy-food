@@ -1,0 +1,111 @@
+{% extends '__main.jinja' %}
+
+{% block content %}
+    <div class="main">
+        <div class="box dashboard">
+            {% if pending_restaurants or pending_couriers %}
+                <div class="approvals-section">
+                    <h2>To Approve</h2>
+
+                    {% if pending_restaurants %}
+                        <h3>Restaurants</h3>
+                        <div class="approval-list">
+                            {% for restaurant in pending_restaurants %}
+                                <div class="approval-item">
+                                    <div class="approval-info">
+                                        <h4>{{ restaurant.name }}</h4>
+                                        <p>{{ restaurant.description }}</p>
+                                        <p>Address: {{ restaurant.address }}</p>
+                                        <p>Phone: {{ restaurant.phone }}</p>
+                                    </div>
+                                    <div class="approval-actions">
+                                        <form method="POST"
+                                              action="{{ url_for('admin_view.approve_restaurant', id=restaurant.id) }}">
+                                            <button type="submit" class="approve-btn">Approve</button>
+                                        </form>
+                                        <form method="POST"
+                                              action="{{ url_for('admin_view.reject_restaurant', id=restaurant.id) }}">
+                                            <button type="submit" class="reject-btn">Reject</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    {% if pending_couriers %}
+                        <h3>Couriers</h3>
+                        <div class="approval-list">
+                            {% for courier in pending_couriers %}
+                                <div class="approval-item">
+                                    <div class="approval-info">
+                                        <h4>{{ courier.username }}</h4>
+                                        <p>Email: {{ courier.email }}</p>
+                                        <p>Phone: {{ courier.phone }}</p>
+                                        <p>Address: {{ courier.address }}</p>
+                                    </div>
+                                    <div class="approval-actions">
+                                        <form method="POST"
+                                              action="{{ url_for('admin_view.approve_courier', id=courier.id) }}">
+                                            <button type="submit" class="approve-btn">Approve</button>
+                                        </form>
+                                        <form method="POST"
+                                              action="{{ url_for('admin_view.reject_courier', id=courier.id) }}">
+                                            <button type="submit" class="reject-btn">Reject</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <div class="statistics-section">
+                <h2>Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h3>Total Orders</h3>
+                        <div class="stat-value">{{ total_orders|default(0) }}</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Active Restaurants</h3>
+                        <div class="stat-value">{{ active_restaurants|default(0) }}</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Active Couriers</h3>
+                        <div class="stat-value">{{ active_couriers|default(0) }}</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Gross Revenue</h3>
+                        <div class="stat-value">${{ "%.2f"|format(gross_revenue|default(0)) }}</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Restaurant Share</h3>
+                        <div class="stat-value">${{ "%.2f"|format(restaurant_payments|default(0)) }}</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Platform Commission</h3>
+                        <div class="stat-value">${{ "%.2f"|format(platform_commission|default(0)) }}</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Courier Payments</h3>
+                        <div class="stat-value">${{ "%.2f"|format(courier_payments|default(0)) }}</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Net Revenue</h3>
+                        <div class="stat-value">${{ "%.2f"|format(net_revenue|default(0)) }}</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Avg Delivery Time</h3>
+                        <div class="stat-value">{{ average_delivery_time|default(0) }} min</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Avg Distance</h3>
+                        <div class="stat-value">{{ average_distance|default(0) }} km</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

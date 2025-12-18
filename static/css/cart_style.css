@@ -1,0 +1,114 @@
+.cart {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cart-items {
+    display: grid;
+    gap: var(--spacing-unit);
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-unit);
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.cart-total {
+    margin-top: var(--spacing-unit);
+    text-align: right;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* Cart Buttons */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.2);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    background-color: #2D6AA3;
+}
+
+.btn-delete {
+    background-color: #E74C3C;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.btn-delete:hover {
+    background-color: #d44333;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.2);
+}
+
+.btn-delete:active {
+    transform: translateY(0);
+    background-color: #c0392b;
+}
+
+/* Tables */
+.meal-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: var(--spacing-unit) 0;
+}
+
+.meal-table th,
+.meal-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e1e1e1;
+}
+
+.meal-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+/* Flash Messages */
+.flash-messages {
+    margin-bottom: var(--spacing-unit);
+}
+
+.flash-message {
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 0.5rem;
+}
+
+.success { background-color: #d4edda; color: #155724; }
+.error { background-color: #f8d7da; color: #721c24; }
+.warning { background-color: #fff3cd; color: #856404; }
+.info { background-color: #d1ecf1; color: #0c5460; }

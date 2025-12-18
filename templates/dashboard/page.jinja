@@ -1,0 +1,44 @@
+{% extends '__main.jinja' %}
+
+{% block content %}
+    <div class="main">
+        <div class="box">
+            <h2>Special Orders</h2>
+            <div class="box">
+                <div class="restaurant-meals-section">
+                    {% for meal in meals %}
+                        <div class="meal-info">
+                            <div class="meal-details">
+                                <h3 class="meal-title">{{ meal.name }}</h3>
+                                <p class="meal-description">{{ meal.description }}</p>
+                                {% if meal.image %}
+                                    <img src="{{ url_for('restaurants.get_image', image_id=meal.image) }}"
+                                         alt="{{ meal.name }}"
+                                         class="meal-image">
+                                {% endif %}
+                            </div>
+
+                            <div class="meal-price-info">
+                                ${{ "%.2f"|format(meal.price) }}
+                                {% if session.get('authenticated') and session.get('user_role') not in ['restaurant', 'courier'] %}
+                                    <form method="POST" action="{{ url_for('orders.add_to_cart') }}">
+                                        <input type="hidden" name="meal_id" value="{{ meal.id }}">
+                                        <input type="hidden" name="restaurant_id" value="{{ meal.restaurant }}">
+                                        <button type="submit" class="btn-primary">🛒 Add to Cart</button>
+                                    </form>
+                                {% elif session.get('user_role') in ['restaurant', 'courier'] %}
+                                {% else %}
+                                    <a href="{{ url_for('user.sign_in') }}" class="btn-primary">Sign in to Order</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+
+                    {% if not meals %}
+                        <p class="meal-description">No special orders available at the moment.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

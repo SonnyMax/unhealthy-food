@@ -1,0 +1,107 @@
+{% extends '__main.jinja' %}
+
+{% block content %}
+<div class="main">
+    <!-- Order Summary Box -->
+    <div class="box">
+        <h2>Order Summary</h2>
+        <div class="cart-items">
+            {% for item in cart_items %}
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h3>{{ item.meal.name }}</h3>
+                        <p>${{ "%.2f"|format(item.meal.price) }} x {{ item.quantity }}</p>
+                        <p>Subtotal: ${{ "%.2f"|format(item.subtotal) }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="cart-total">
+            <h3>Total: ${{ "%.2f"|format(total) }}</h3>
+        </div>
+    </div>
+
+    <!-- Delivery Details Box -->
+    <div class="box">
+        <h2>Delivery Details</h2>
+        <form method="POST" class="checkout-form">
+            <div class="form-field">
+                <label class="form-field-label" for="street">Street</label>
+                <input type="text"
+                       id="street"
+                       name="street"
+                       required
+                       placeholder="Enter street name">
+            </div>
+
+            <div class="form-field">
+                <label class="form-field-label" for="house_number">House/Building Number</label>
+                <input type="text"
+                       id="house_number"
+                       name="house_number"
+                       required
+                       placeholder="Enter house/building number">
+            </div>
+
+            <div class="form-field">
+                <label class="form-field-label" for="apartment_number">Apartment Number</label>
+                <input type="text"
+                       id="apartment_number"
+                       name="apartment_number"
+                       placeholder="Enter apartment number (if applicable)">
+            </div>
+
+            <div class="form-field">
+                <label class="form-field-label" for="city">City</label>
+                <input type="text"
+                       id="city"
+                       name="city"
+                       required
+                       placeholder="Enter city">
+            </div>
+
+            <div class="form-field">
+                <label class="form-field-label" for="postal_code">Postal Code</label>
+                <input type="text"
+                       id="postal_code"
+                       name="postal_code"
+                       required
+                       placeholder="Enter postal code">
+            </div>
+
+            <div class="form-field">
+                <label class="form-field-label" for="delivery_instructions">Delivery Instructions</label>
+                <textarea id="delivery_instructions"
+                          name="delivery_instructions"
+                          rows="3"
+                          placeholder="Additional delivery instructions (optional)"></textarea>
+            </div>
+
+            <div class="form-field">
+                <label class="form-field-label">Payment Method</label>
+                <div class="payment-options">
+                    <div class="radio-option">
+                        <input type="radio"
+                               id="card"
+                               name="payment_method"
+                               value="card"
+                               required>
+                        <label for="card">Credit/Debit Card</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio"
+                               id="cash"
+                               name="payment_method"
+                               value="cash">
+                        <label for="cash">Cash on Delivery</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Place Order</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

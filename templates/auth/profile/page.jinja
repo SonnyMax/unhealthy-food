@@ -1,0 +1,33 @@
+{% extends '__main.jinja' %}
+
+{% block content %}
+    <div class="box">
+        <h2>Profile</h2>
+        <p><b>Username:</b> {{ user.username }}</p>
+        <p><b>E-mail:</b> {{ user.email }}</p>
+        <p><b>Phone:</b> {{ user.phone }}</p>
+        <p><b>Address:</b> {{ user.address }}</p>
+        <p><b>Role:</b> {{ session['user_role'] }}</p>
+
+        <div class="profile-actions">
+            <div class="profile-actions-column">
+                <button class="btn-primary" onclick="window.location.href='{{ url_for('user.change_password') }}'">
+                    Change password
+                </button>
+                <button class="btn-primary" onclick="window.location.href='{{ url_for('user.edit_profile') }}'">Edit
+                    profile
+                </button>
+                <button class="btn-delete" onclick="window.location.href='{{ url_for('user.signout') }}'">Sign Out
+                </button>
+            </div>
+            <div class="profile-actions-column">
+                <button class="btn-primary" onclick="window.location.href='{{ url_for('user.become_courier') }}'">Become
+                    a courier
+                </button>
+                <button class="btn-primary" onclick="window.location.href='{{ url_for('user.become_restaurant') }}'">
+                    Become a restaurant owner
+                </button>
+            </div>
+        </div>
+    </div>
+{% endblock %}

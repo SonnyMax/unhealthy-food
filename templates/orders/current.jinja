@@ -1,0 +1,23 @@
+{# current.jinja #}
+<div class="box">
+    <h2>Current orders</h2>
+    {% for order in current_orders %}
+        <div class="box">
+            <div class="cart-items">
+                <h3>{{ order.restaurant_name }}</h3>
+                <div class="cart-item">
+                    <h4>Order items:</h4>
+                </div>
+                <p>Status: {{ order.status }}</p>
+                <p>Total: ${{ "%.2f"|format(order.total_price) }}</p>
+                <p>Payment: {{ order.payment_method }}</p>
+                <p>Delivery to: {{ order.delivery_address }}</p>
+                <p>Created at: {{ order.created_at }}</p>
+            </div>
+        </div>
+    {% endfor %}
+
+    {% if not current_orders %}
+        <p>No current orders.</p>
+    {% endif %}
+</div>

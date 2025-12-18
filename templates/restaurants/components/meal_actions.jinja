@@ -1,0 +1,18 @@
+{% if session.get('user_role') == 'restaurant' and session.get('user_id') == restaurant.user_id %}
+    <div class="meal-actions">
+        <a href="{{ url_for('restaurants.edit_meal', restaurant_id=restaurant.id, meal_id=meal.id) }}" class="btn-edit">
+            Edit
+        </a>
+        <a href="{{ url_for('restaurants.delete_meal', restaurant_id=restaurant.id, meal_id=meal.id) }}" class="btn-delete">
+            Delete
+        </a>
+    </div>
+{% elif session.get('user_role') == 'user' and meal.is_available %}
+    <div class="meal-actions">
+        <form method="POST" action="{{ url_for('orders.add_to_cart') }}">
+            <input type="hidden" name="meal_id" value="{{ meal.id }}">
+            <input type="hidden" name="restaurant_id" value="{{ restaurant.id }}">
+            <button type="submit" class="btn-primary">Add to Cart</button>
+        </form>
+    </div>
+{% endif %}

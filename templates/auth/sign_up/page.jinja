@@ -1,0 +1,23 @@
+{% extends '__main.jinja' %}
+{% from '_macros/form.jinja' import form_field, form_inline_field, form_submit with context %}
+
+{% block content %}
+    <div class="main">
+        <div class="box dashboard">
+            <h1>Sign up</h1>
+            <form method=post>
+                <dl>
+                    {{ form_field(form.username) }}
+                    {{ form_field(form.password) }}
+                    {{ form_field(form.email) }}
+                    {{ form_field(form.phone) }}
+                    {{ form_field(form.address) }}
+                </dl>
+                <input class="btn-primary" type="submit" value="Sign up">
+            </form>
+
+            <h3>Already have an account?</h3>
+            <button class="btn-primary" onclick="window.location.href='{{ url_for('user.sign_in') }}'">Sign in</button>
+        </div>
+    </div>
+{% endblock%}

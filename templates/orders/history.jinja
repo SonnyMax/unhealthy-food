@@ -1,0 +1,21 @@
+{# history.jinja #}
+<div class="box">
+    <h2>Historical orders</h2>
+    {% for order in historical_orders %}
+        <div class="box">
+            <div class="cart-items">
+                <h3>Order #{{ order.id }}</h3>
+                <p>Status: {{ order.status }}</p>
+                <p>Total: ${{ "%.2f"|format(order.total_price) }}</p>
+                <p>Payment: {{ order.payment_method }}</p>
+                <p>Delivery to: {{ order.delivery_address }}</p>
+                <p>Created at: {{ order.created_at }}</p>
+                <a href="{{ url_for('orders.detail', order_id=order.id) }}" class="btn-primary">View Details</a>
+            </div>
+        </div>
+    {% endfor %}
+
+    {% if not historical_orders %}
+        <p>No previous orders.</p>
+    {% endif %}
+</div>

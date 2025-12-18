@@ -1,0 +1,18 @@
+{% extends '__main.jinja' %}
+{% from '_macros/form.jinja' import form_field, form_inline_field, form_submit with context %}
+
+{% block content %}
+    <div class="main">
+        <div class="box dashboard">
+            <h1>Create order</h1>
+            <form method=post>
+                <dl>
+                    {{ form_field(form.total_price) }}
+                    {{ form_field(form.payment_method) }}
+                    {{ form_field(form.delivery_address) }}
+                </dl>
+                <input class="button" type="submit" value="Create order">
+            </form>
+        </div>
+    </div>
+{% endblock%}

@@ -1,0 +1,12 @@
+{% extends '__main.jinja' %}
+{% from '_macros/form.jinja' import form_field, form_inline_field, form_submit with context %}
+
+{% block content %}
+        <div class="box">
+            <h2>Do you really want to become a courier?</h2>
+            <form method="post">
+                {{ form_submit("Yes", name="become_courier_button", class_name="btn-primary") }}
+                {{ form_submit("Cancel", class_name="btn-reject") }}
+            </form>
+        </div>
+{% endblock %}

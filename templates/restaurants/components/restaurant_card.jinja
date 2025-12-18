@@ -1,0 +1,42 @@
+<div class="box">
+    <div class="restaurant-header">
+        <div class="restaurant-info">
+            <h2>{{ restaurant.name }}</h2>
+            <p>{{ restaurant.description }}</p>
+        </div>
+        <div class="restaurant-contact">
+            <div>📍 {{ restaurant.address }}</div>
+            <div>📞 {{ restaurant.phone }}</div>
+        </div>
+    </div>
+
+    <div class="meal-grid">
+        {% set restaurant_meals = get_meals(restaurant.id) %}
+        {% for meal in restaurant_meals %}
+            <div class="meal-info">
+                <div class="meal-details">
+                    <h3 class="meal-title">{{ meal.name }}</h3>
+                    <p class="meal-description">{{ meal.description }}</p>
+                    <div>
+                        {% if meal.image %}
+                            <img src="{{ url_for('restaurants.get_image', image_id=meal.image) }}" alt="{{ meal.name }}"
+                                 class="meal-image">
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <div class="meal-price-info">${{ "%.2f"|format(meal.price) }}</div>
+                <div style="text-align: center;">
+                    {% if session.get('user_role') == 'user' and meal.is_available %}
+                        <form method="POST" action="{{ url_for('orders.add_to_cart') }}">
+                            <input type="hidden" name="meal_id" value="{{ meal.id }}">
+                            <input type="hidden" name="restaurant_id" value="{{ restaurant.id }}">
+                            <button type="submit" class="btn-primary">🛒 Add to Cart</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>

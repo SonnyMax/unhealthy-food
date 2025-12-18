@@ -1,0 +1,68 @@
+<div class="box dashboard">
+    <h2>Manage your restaurant</h2>
+    <table class="restaurant-table">
+        <tr>
+            <td><b>Name:</b></td>
+            <td class="param"> {{ restaurant.name }}</td>
+        </tr>
+        <tr>
+            <td><b>Description:</b></td>
+            <td class="param">{{ restaurant.description }}</td>
+        </tr>
+        <tr>
+            <td><b>Address:</b></td>
+            <td class="param">{{ restaurant.address }}</td>
+        </tr>
+        <tr>
+            <td><b>Phone:</b></td>
+            <td class="param">{{ restaurant.phone }}</td>
+        </tr>
+        <tr>
+            <td><b>Is approved:</b></td>
+            <td class="param">{{ "Yes" if restaurant.is_approved else "No" }}</td>
+        </tr>
+        <tr>
+            <td><b>Commission rate:</b></td>
+            <td class="param">{{ restaurant.commission_rate * 100 }} %</td>
+        </tr>
+    </table>
+    <h3>Meals:</h3>
+    <table class="meal-table">
+        <tr class="table-head">
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Is available</th>
+            <th>Is special</th>
+            <th>Valid from</th>
+            <th>Valid to</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+        {% for meal in meals %}
+            <tr>
+                <td data-label="Name">{{ meal.name }}</td>
+                <td data-label="Description">{{ meal.description }}</td>
+                <td data-label="Price">${{ meal.price }}</td>
+                <td data-label="Available">{{ 'Yes' if meal.is_available == 1 else 'No' }}</td>
+                <td data-label="Special">{{ 'Yes' if meal.is_special == 1 else 'No' }}</td>
+                <td data-label="Valid from">{{ meal.valid_from }}</td>
+                <td data-label="Valid to">{{ meal.valid_to }}</td>
+                <td data-label="Image"><img src="{{ url_for('restaurants.get_image', image_id=meal.image) }}"
+                                            style="max-width: 100px"></td>
+                <td data-label="Actions">
+                    <button onclick="window.location.href='{{ url_for('restaurants.edit_meal', restaurant_id=restaurant.id, meal_id=meal.id) }}'"
+                            class="btn-primary">Edit
+                    </button>
+                    <button onclick="window.location.href='{{ url_for('restaurants.delete_meal', restaurant_id=restaurant.id, meal_id=meal.id) }}'"
+                            class="btn-delete">Delete
+                    </button>
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+    <button class="btn-primary"
+            onclick="window.location.href='{{ url_for('restaurants.add_meal', restaurant_id=restaurant.id) }}'">
+        Add meal
+    </button>
+</div>

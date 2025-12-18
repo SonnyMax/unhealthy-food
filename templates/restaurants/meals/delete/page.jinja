@@ -1,0 +1,24 @@
+{% extends '__main.jinja' %}
+{% from '_macros/form.jinja' import form_field, form_inline_field, form_submit with context %}
+
+{% block content %}
+    <div class="main">
+        <div class="account-detail box">
+            <h2>Do you really want to delete this meal?</h2>
+
+            <p><b>Name:</b> {{ meal.name }}</p>
+            <p><b>Description:</b> {{ meal.description }}</p>
+            <p><b>Price:</b> {{ meal.price }}</p>
+            <p><b>Is available:</b> {{ meal.is_available }}</p>
+            <p><b>Is special:</b> {{ meal.is_special }}</p>
+            <p><b>Valid from:</b> {{ meal.valid_from }}</p>
+            <p><b>Valid to:</b> {{ meal.valid_to }}</p>
+            <p><b>Image:</b> {{ meal.image }}</p>
+
+            <form method="post">
+                {{ form_submit("Delete meal", name="delete_button", class_name="btn-delete") }}
+                {{ form_submit("Cancel", name="cancel_button", class_name="btn-primary") }}
+            </form>
+        </div>
+    </div>
+{% endblock %}

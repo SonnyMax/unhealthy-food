@@ -1,0 +1,18 @@
+{% extends '__main.jinja' %}
+{% from '_macros/form.jinja' import form_field, form_inline_field, form_submit, form_cancel with context %}
+
+{% block content %}
+        <div class="box">
+            <h2>Do you really want to become a restaurant owner?</h2>
+            <form method="post">
+                {{ form_field(form.name) }}
+                {{ form_field(form.description) }}
+                {{ form_field(form.address) }}
+                {{ form_field(form.phone) }}
+                {{ form_field(form.commission_rate) }}
+
+                {{ form_submit("Yes", name="become_restaurant_button", class_name="btn-primary") }}
+                {{ form_cancel("Cancel", class_name="reject-btn") }}
+            </form>
+        </div>
+{% endblock %}

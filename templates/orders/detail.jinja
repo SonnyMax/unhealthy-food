@@ -1,0 +1,67 @@
+{# detail.jinja #}
+{% extends '__main.jinja' %}
+
+{% block content %}
+<div class="main">
+    <div class="box">
+        <h2>Order Details #{{ order_details[0].order_id }}</h2>
+
+        <div class="box">
+            <h3>Order Information</h3>
+            <div class="cart-items">
+                <p><strong>Status:</strong> {{ order_details[0].status }}</p>
+                <p><strong>Total Price:</strong> ${{ "%.2f"|format(order_details[0].total_price) }}</p>
+                <p><strong>Payment Method:</strong> {{ order_details[0].payment_method }}</p>
+                <p><strong>Delivery Address:</strong><br>{{ order_details[0].delivery_address | replace('\n', '<br>') | safe }}</p>
+                <p><strong>Created At:</strong> {{ order_details[0].created_at }}</p>
+
+                {% if delivery_stats %}
+                <div class="stats-grid" style="margin-top: var(--spacing-unit);">
+                    <div class="stat-box">
+                        <h3>Distance</h3>
+                        <div class="stat-value">{{ "%.2f"|format(delivery_stats.distance) }} km</div>
+                    </div>
+                    {% if delivery_stats.delivery_time %}
+                    <div class="stat-box">
+                        <h3>Delivery Duration</h3>
+                        <div class="stat-value">{{ delivery_stats.delivery_duration_minutes }} min</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Pickup Time</h3>
+                        <div class="stat-value">{{ delivery_stats.pickup_time }}</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Delivery Time</h3>
+                        <div class="stat-value">{{ delivery_stats.delivery_time }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="box">
+            <h3>Order Items from {{ order_details[0].restaurant_name }}</h3>
+            {% for item in order_details %}
+                <div class="cart-items">
+                    <div class="meal-info">
+                        <div class="meal-details">
+                            <h4 class="meal-title">{{ item.meal_name }}</h4>
+                            <p class="meal-description">{{ item.meal_description }}</p>
+                            <div class="meal-price-info">
+                                <p>Quantity: {{ item.quantity }}</p>
+                                <p>Price per item: ${{ "%.2f"|format(item.unit_price) }}</p>
+                                <p>Subtotal: ${{ "%.2f"|format(item.quantity * item.unit_price) }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div style="text-align: right; margin-top: var(--spacing-unit);">
+            <a href="{{ url_for('orders.page') }}" class="btn-primary">Back to Orders</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

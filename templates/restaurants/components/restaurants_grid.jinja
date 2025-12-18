@@ -1,0 +1,9 @@
+<div class="restaurant-grid">
+    {% for restaurant in restaurants %}
+        {% include 'restaurants/components/restaurant_card.jinja' %}
+    {% else %}
+        <div class="box">
+            <p>No restaurants available at the moment.</p>
+        </div>
+    {% endfor %}
+</div>

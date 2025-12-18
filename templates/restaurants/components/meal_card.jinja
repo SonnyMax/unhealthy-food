@@ -1,0 +1,21 @@
+<div class="meal-card">
+    {% if meal.image %}
+        <img src="{{ url_for('restaurants.get_image', image_id=meal.image) }}" alt="{{ meal.name }}" class="meal-image">
+    {% endif %}
+
+    <div class="meal-availability {% if meal.is_available %}available{% else %}unavailable{% endif %}">
+        {% if meal.is_available %}Available{% else %}Unavailable{% endif %}
+    </div>
+
+    <h3>{{ meal.name }}</h3>
+    <p>{{ meal.description }}</p>
+    <div class="meal-price">${{ "%.2f"|format(meal.price) }}</div>
+
+    {% if session.get('user_role') == 'user' and meal.is_available %}
+        <form method="POST" action="{{ url_for('orders.add_to_cart') }}">
+            <input type="hidden" name="meal_id" value="{{ meal.id }}">
+            <input type="hidden" name="restaurant_id" value="{{ restaurant.id }}">
+            <button type="submit" class="btn-primary">🛒 Add to Cart</button>
+        </form>
+    {% endif %}
+</div>

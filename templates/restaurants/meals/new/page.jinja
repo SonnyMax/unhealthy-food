@@ -1,0 +1,23 @@
+{% extends '__main.jinja' %}
+{% from '_macros/form.jinja' import form_field, form_inline_field, form_submit with context %}
+
+{% block content %}
+    <div class="main">
+        <div class="box dashboard">
+            <h1>Add new meal</h1>
+            <form method=post enctype="multipart/form-data">
+                <dl>
+                    {{ form_field(form.name) }}
+                    {{ form_field(form.description) }}
+                    {{ form_field(form.price) }}
+                    {{ form_field(form.is_available) }}
+                    {{ form_field(form.is_special) }}
+                    {{ form_field(form.valid_from) }}
+                    {{ form_field(form.valid_to) }}
+                    {{ form_field(form.image) }}
+                </dl>
+                <input class="button" type="submit" value="Add meal">
+            </form>
+        </div>
+    </div>
+{% endblock%}

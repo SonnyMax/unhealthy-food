@@ -1,0 +1,36 @@
+{% extends '__main.jinja' %}
+
+{% block content %}
+    <div class="main">
+        <div class="box dashboard">
+            <h2>Cart</h2>
+
+            {% if cart_items %}
+                <div class="cart">
+                    <div class="cart-items">
+                        {% for item in cart_items %}
+                            <div class="cart-item">
+                                <div class="cart-item-info">
+                                    <h3>{{ item.meal.name }}</h3>
+                                    <p>${{ "%.2f"|format(item.meal.price) }} x {{ item.quantity }}</p>
+                                    <p>Subtotal: ${{ "%.2f"|format(item.subtotal) }}</p>
+                                </div>
+                                <form method="POST" action="{{ url_for('cart.remove_item', meal_id=item.meal.id) }}"
+                                      class="remove-form">
+                                    <button type="submit" class="btn-delete">Remove</button>
+                                </form>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="cart-total">
+                        <h3>Total: ${{ "%.2f"|format(total) }}</h3>
+                        <a href="{{ url_for('orders.checkout') }}" class="btn-primary">Checkout</a>
+                    </div>
+                </div>
+            {% else %}
+                <p>Your cart is empty.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

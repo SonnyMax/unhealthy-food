@@ -1,0 +1,11 @@
+{% for meal in restaurant_meals %}
+    {% include 'restaurants/components/meal_card.jinja' %}
+{% endfor %}
+
+{% if session.get('user_role') == 'restaurant' and session.get('user_id') == restaurant.user_id %}
+    <div class="meal-card add-meal-card">
+        <a href="{{ url_for('restaurants.add_meal', restaurant_id=restaurant.id) }}" class="add-meal-button">
+            + Add New Meal
+        </a>
+    </div>
+{% endif %}

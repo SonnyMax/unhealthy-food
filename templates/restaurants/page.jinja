@@ -1,0 +1,15 @@
+{% extends "__main.jinja" %}
+
+{% block content %}
+    <div class="main">
+        {% if not restaurant %}
+            <div class="box">
+                <h2>Restaurants</h2>
+                {% include 'restaurants/components/restaurants_grid.jinja' %}
+            </div>
+        {% else %}
+            {% include '/restaurants/restaurant.jinja' %}
+        {% endif %}
+    </div>
+
+{% endblock %}

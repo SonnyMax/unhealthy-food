@@ -1,0 +1,97 @@
+{% block header %}
+    <div class="topbar box">
+        <div class="mobile-nav-toggle-button" onclick="toggleMenu()">
+            <span class="material-symbols-outlined">menu</span>
+        </div>
+
+        <h1>Unhealthy food</h1>
+
+        <div class="nav">
+            <a href="{{ url_for('dashboard.page') }}"
+               class="{% if request.endpoint == 'dashboard.page' %}active{% endif %}">
+                Main page
+            </a>
+
+            <a href="{{ url_for('restaurants.page') }}"
+               class="{% if request.endpoint == 'restaurants.page' %}active{% endif %}">
+                Restaurants
+            </a>
+
+            <a href="{{ url_for('orders.page') }}"
+               class="{% if request.endpoint == 'orders.page' %}active{% endif %}">
+                Track Order
+            </a>
+
+            <a href="{{ url_for('cart.page') }}"
+               class="{% if request.endpoint == 'cart.page' %}active{% endif %}">
+                Cart ({{ session.get('cart_count', 0) }})
+            </a>
+
+            {% if session.get('authenticated') and session.get('user_role') == 'admin' %}
+                <a href="{{ url_for('admin_view.page') }}"
+                   class="{% if 'admin_view' in request.endpoint %}active{% endif %}">
+                    Admin Panel
+                </a>
+            {% endif %}
+
+            {% if session['authenticated'] %}
+                <a href="{{ url_for('user.profile') }}" class="user-info">
+                    <div class="username">{{ session['username'] }}</div>
+                    <div class="user-avatar">
+                        <img src="{{ url_for('static', filename='img/person.svg') }}"
+                             alt="User profile">
+                    </div>
+                </a>
+            {% else %}
+                <a href="{{ url_for('user.sign_in') }}" class="username">
+                    Sign in
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="mobile-nav box" id="mobile-nav">
+        <div class="nav">
+            <a href="{{ url_for('dashboard.page') }}"
+               class="{% if request.endpoint == 'dashboard.page' %}active{% endif %}">
+                Main page
+            </a>
+
+            <a href="{{ url_for('restaurants.page') }}"
+               class="{% if request.endpoint == 'restaurants.page' %}active{% endif %}">
+                Restaurants
+            </a>
+
+            <a href="{{ url_for('orders.page') }}"
+               class="{% if request.endpoint == 'orders.page' %}active{% endif %}">
+                Track Order
+            </a>
+
+            <a href="{{ url_for('cart.page') }}"
+               class="{% if request.endpoint == 'cart.page' %}active{% endif %}">
+                Cart ({{ session.get('cart_count', 0) }})
+            </a>
+
+            {% if session.get('authenticated') and session.get('user_role') == 'admin' %}
+                <a href="{{ url_for('admin_view.page') }}"
+                   class="{% if 'admin_view' in request.endpoint %}active{% endif %}">
+                    Admin Panel
+                </a>
+            {% endif %}
+
+            {% if session['authenticated'] %}
+                <a href="{{ url_for('user.profile') }}" class="user-info">
+                    <div class="username">{{ session['username'] }}</div>
+                    <div class="user-avatar">
+                        <img src="{{ url_for('static', filename='img/person.svg') }}"
+                             alt="User profile">
+                    </div>
+                </a>
+            {% else %}
+                <a href="{{ url_for('user.sign_in') }}" class="username">
+                    Sign in
+                </a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

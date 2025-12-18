@@ -1,0 +1,64 @@
+<div class="box">
+    <h2>Waiting orders</h2>
+    {% for order in waiting_orders %}
+        {% if order.status == 'Waiting for pickup' %}
+            <div class="box">
+                <div class="cart-items">
+                    <h3>Order #{{ order.id }}</h3>
+                    <p>Status: {{ order.status }}</p>
+                    <p>Total: ${{ "%.2f"|format(order.total_price) }}</p>
+                    <p>Payment: {{ order.payment_method }}</p>
+                    <p>Delivery to: {{ order.delivery_address }}</p>
+                </div>
+                <button class="btn-primary" onclick="window.location.href='{{ url_for('orders.accept_order', order_id=order.id) }}'">
+                    Accept order
+                </button>
+            </div>
+        {% endif %}
+    {% endfor %}
+
+    {% if not waiting_orders %}
+        <p>No waiting orders.</p>
+    {% endif %}
+</div>
+
+<div class="box">
+    <h2>Accepted orders</h2>
+    {% for order in accepted_orders %}
+        <div class="box">
+            <div class="cart-items">
+                <h3>Order #{{ order.id }}</h3>
+                <p>Status: {{ order.status }}</p>
+                <p>Total: ${{ "%.2f"|format(order.total_price) }}</p>
+                <p>Payment: {{ order.payment_method }}</p>
+                <p>Delivery to: {{ order.delivery_address }}</p>
+            </div>
+            <button class="btn-primary" onclick="window.location.href='{{ url_for('orders.deliver_order', order_id=order.id) }}'">
+                Deliver order
+            </button>
+        </div>
+    {% endfor %}
+
+    {% if not accepted_orders %}
+        <p>No accepted orders.</p>
+    {% endif %}
+</div>
+
+<div class="box">
+    <h2>Delivered orders</h2>
+    {% for order in delivered_orders %}
+        <div class="box">
+            <div class="cart-items">
+                <h3>Order #{{ order.id }}</h3>
+                <p>Status: {{ order.status }}</p>
+                <p>Total: ${{ "%.2f"|format(order.total_price) }}</p>
+                <p>Payment: {{ order.payment_method }}</p>
+                <p>Delivery to: {{ order.delivery_address }}</p>
+            </div>
+        </div>
+    {% endfor %}
+
+    {% if not delivered_orders %}
+        <p>No delivered orders.</p>
+    {% endif %}
+</div>
